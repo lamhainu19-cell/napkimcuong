@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool V2.5 - Nạp Kim Cương Free Fire</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 30px;
+            background: rgba(0,0,0,0.85);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 100, 0.6);
+        }
+        h1 { color: #00ff88; }
+        input {
+            width: 85%;
+            padding: 15px;
+            margin: 12px 0;
+            background: #1a1a2e;
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+        }
+        button {
+            width: 85%;
+            padding: 15px;
+            margin: 15px 0;
+            background: #00cc66;
+            color: black;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background: #00ff88; }
+        .hidden { display: none; }
+        .checkmark {
+            font-size: 90px;
+            color: #00ff00;
+            margin: 20px 0;
+        }
+        .info {
+            margin-top: 30px;
+            text-align: left;
+            display: inline-block;
+            background: rgba(0,0,0,0.5);
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-size: 17px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainScreen">
+        <h1>🔥 TOOL V2.5 🔥</h1>
+        <p style="color:#00ccff; font-size:18px;">NẠP KIM CƯƠNG FREE FIRE FREE</p>
+        
+        <input type="text" id="playerId" placeholder="Nhập ID Free Fire" maxlength="13">
+        <input type="number" id="diamondAmount" placeholder="Nhập số kim cương muốn nạp" min="10">
+        <input type="text" id="key12" placeholder="Nhập Key 12 chữ số" maxlength="12">
+        
+        <button onclick="processTopup()">XÁC NHẬN NẠP</button>
+    </div>
+
+    <!-- Màn hình thành công -->
+    <div class="container hidden" id="successScreen">
+        <h1 style="color:#00ff00;">✅ ĐÃ THÀNH CÔNG</h1>
+        <div class="checkmark">✔️</div>
+        <p style="font-size: 20px; color:#00ff88;">Yêu cầu nạp kim cương đã được ghi nhận!</p>
+        
+        <div class="info" id="successInfo"></div>
+
+        <p style="color: orange; font-size: 19px; margin-top: 25px;">
+            Vui lòng đợi <strong>30 phút</strong> để kim cương vào tài khoản
+        </p>
+        <p style="color:#00ccff;">Không cần đăng nhập lại</p>
+        
+        <br>
+        <p style="color:#00ff88; font-size:22px;">Tool V2.5</p>
+        <button onclick="location.reload()">Nạp Lại</button>
+    </div>
+
+    <script>
+        function processTopup() {
+            const id = document.getElementById('playerId').value.trim();
+            const diamonds = document.getElementById('diamondAmount').value.trim();
+            const key = document.getElementById('key12').value.trim();
+
+            // Kiểm tra ID: từ 9 đến 13 số
+            if (id.length < 9 || id.length > 13 || !/^\d+$/.test(id)) {
+                alert("❌ LỖI: ID phải từ 9 đến 13 số!");
+                return;
+            }
+
+            // Kiểm tra số kim cương
+            if (!diamonds || parseInt(diamonds) < 10) {
+                alert("❌ Vui lòng nhập số kim cương hợp lệ (tối thiểu 10)!");
+                return;
+            }
+
+            // Kiểm tra key đúng 217797131238
+            if (key !== "217797131238") {
+                alert("❌ LỖI: Key không đúng! Vui lòng nhập đúng key 12 chữ số.");
+                return;
+            }
+
+            // Chuyển sang màn hình thành công
+            document.getElementById('mainScreen').classList.add('hidden');
+            document.getElementById('successScreen').classList.remove('hidden');
+
+            // Hiển thị thông tin
+            const infoDiv = document.getElementById('successInfo');
+            const now = new Date();
+            const timeStr = now.getHours().toString().padStart(2, '0') + ":" + 
+                           now.getMinutes().toString().padStart(2, '0') + " - " + 
+                           now.getDate() + "/" + (now.getMonth()+1) + "/" + now.getFullYear();
+
+            infoDiv.innerHTML = `
+                <p><strong>Tổng cộng:</strong> ${diamonds} Kim Cương</p>
+                <p><strong>Game:</strong> Free Fire</p>
+                <p><strong>Thời gian giao dịch:</strong> ${timeStr}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
